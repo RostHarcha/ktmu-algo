@@ -1,4 +1,4 @@
-from base import SortResult, test_sort
+from tests import SortResult, test_sorts
 
 
 def bubble_sort(a: list[int]) -> SortResult:
@@ -10,7 +10,7 @@ def bubble_sort(a: list[int]) -> SortResult:
     cmp_count = 0
     swap_count = 0
     for i in range(n):
-        for j in range(n - i - 1):
+        for j in range(n - 1):
             cmp_count += 1
             if res[j] > res[j + 1]:
                 swap_count += 1
@@ -28,7 +28,7 @@ def bubble_sort_m1(a: list[int]) -> SortResult:
     swap_count = 0
     for i in range(n):
         swapped = False
-        for j in range(n - i - 1):
+        for j in range(n - 1):
             cmp_count += 1
             if res[j] > res[j + 1]:
                 swap_count += 1
@@ -87,26 +87,40 @@ def bubble_sort_m3(a: list[int]) -> SortResult:
     return SortResult(result=res, cmp_count=cmp_count, swap_count=swap_count)
 
 
-# def bubble_sort_m4(a: list[int]) -> SortResult:
-#     """
-#     учёт дубликатов (для набора E): если уникальных значений много
-#     меньше n, используйте сортировку подсчётом.
-#     """
-#     res = a[:]
-#     n = len(a)
-#     cmp_count = 0
-#     swap_count = 0
-#     for i in range(n):
-#         for j in range(n - i - 1):
-#             cmp_count += 1
-#             if res[j] > res[j + 1]:
-#                 swap_count += 1
-#                 res[j], res[j + 1] = res[j + 1], res[j]
-#     return SortResult(result=res, cmp_count=cmp_count, swap_count=swap_count)
+def bubble_sort_m4(a: list[int]) -> SortResult:
+    """
+    учёт дубликатов (для набора E): если уникальных значений много
+    меньше n, используйте сортировку подсчётом.
+    """
+    n = len(a)
+    cmp_count = 0
+    swap_count = 0
+    line_res = {i: 0 for i in range(int(n ** (1 / 2)))}
+    for i in a:
+        cmp_count += 1
+        if i not in line_res:
+            break
+        line_res[i] += 1
+    else:
+        return SortResult(
+            result=[k for k, v in line_res.items() for _ in range(v)],
+            cmp_count=cmp_count,
+            swap_count=swap_count,
+        )
+    res = a[:]
+    for i in range(n):
+        for j in range(n - i - 1):
+            cmp_count += 1
+            if res[j] > res[j + 1]:
+                swap_count += 1
+                res[j], res[j + 1] = res[j + 1], res[j]
+    return SortResult(result=res, cmp_count=cmp_count, swap_count=swap_count)
 
 
-test_sort(bubble_sort)
-test_sort(bubble_sort_m1)
-test_sort(bubble_sort_m2)
-test_sort(bubble_sort_m3)
-# test_sort(bubble_sort_m4)
+test_sorts(
+    bubble_sort,
+    bubble_sort_m1,
+    bubble_sort_m2,
+    bubble_sort_m3,
+    bubble_sort_m4,
+)
