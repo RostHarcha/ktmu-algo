@@ -1,4 +1,5 @@
 from tests import SortResult, test_sorts
+from collections import defaultdict
 
 
 def bubble_sort(a: list[int]) -> SortResult:
@@ -95,12 +96,14 @@ def bubble_sort_m4(a: list[int]) -> SortResult:
     n = len(a)
     cmp_count = 0
     swap_count = 0
-    line_res = {i: 0 for i in range(int(n ** (1 / 2)))}
+
+    line_res = defaultdict(int)
+    line_max = int(n ** (1 / 2))
     for i in a:
-        cmp_count += 1
-        if i not in line_res:
-            break
         line_res[i] += 1
+        cmp_count += 1
+        if len(line_res) > line_max:
+            break
     else:
         return SortResult(
             result=[k for k, v in line_res.items() for _ in range(v)],
